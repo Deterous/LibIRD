@@ -6,6 +6,9 @@ using System.Text;
 using Newtonsoft.Json;
 #else
 using System.Text.Json;
+#if NET8_0_OR_GREATER
+using System.Text.Json.Serialization;
+#endif
 #endif
 
 namespace LibIRD
@@ -167,6 +170,8 @@ namespace LibIRD
             // Serialise PS3_Disc.SFB data to a JSON object
 #if NET20 || NET35 || NET40 || NET452
             string json = JsonConvert.SerializeObject(Field, Formatting.Indented);
+#elif NET8_0_OR_GREATER
+            string json = JsonSerializer.Serialize(Field, ParamSFOJsonContext.Default.DictionaryStringString);
 #else
             var options = new JsonSerializerOptions { WriteIndented = true };
             string json = JsonSerializer.Serialize(Field, options);
@@ -189,4 +194,12 @@ namespace LibIRD
 
         }
     }
+
+#if NET8_0_OR_GREATER
+    [JsonSourceGenerationOptions(WriteIndented = true)]
+    [JsonSerializable(typeof(Dictionary<string, string>))]
+    internal partial class ParamSFOJsonContext : JsonSerializerContext
+    {
+    }
+#endif
 }
