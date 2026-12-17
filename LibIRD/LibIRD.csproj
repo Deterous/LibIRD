@@ -5,7 +5,7 @@
     <TargetFrameworks>net20;net35;net40;net452;net462;net472;net48;netcoreapp3.1;net5.0;net6.0;net7.0;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <LangVersion>latest</LangVersion>
-    <IsAotCompatible Condition="'$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net9.0' Or '$(TargetFramework)' == 'net10.0' Or '$(TargetFramework)' == 'net11.0'">true</IsAotCompatible>
+    <IsAotCompatible Condition="'$(TargetFramework)' == 'net6.0' Or '$(TargetFramework)' == 'net7.0' Or '$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net9.0' Or '$(TargetFramework)' == 'net10.0' Or '$(TargetFramework)' == 'net11.0'">true</IsAotCompatible>
     <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <Version>1.2.0</Version>
@@ -37,6 +37,7 @@
 
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" Condition="$(TargetFramework) == 'net20' Or $(TargetFramework) == 'net35' Or $(TargetFramework) == 'net40' Or $(TargetFramework) == 'net452' " />
+    <PackageReference Include="System.Text.Json" Version="11.0.1" Condition="$(TargetFramework) == 'net462' Or $(TargetFramework) == 'net472' Or $(TargetFramework) == 'net48' " />
     <PackageReference Include="SabreTools.Hashing" Version="[2.0.0,3.0.0)" />
   </ItemGroup>
 
